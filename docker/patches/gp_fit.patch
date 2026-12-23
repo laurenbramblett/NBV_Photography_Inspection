@@ -1,0 +1,26 @@
+diff --git a/utils/nll_stable.m b/utils/nll_stable.m
+index 517e712..36530f1 100644
+--- a/utils/nll_stable.m
++++ b/utils/nll_stable.m
+@@ -5,7 +5,7 @@ function res = nll_stable(gp,theta)
+ 
+     % RBF Kernel to estimate covariance of a prior dist over a target
+     % function
+-    X_train = gp.X_train; Y_train = gp.y_train; noise = gp.noise; 
++    X_train = gp.X_train_data; Y_train = gp.y_train_data; noise = gp.noise; 
+ 
+     K = kernel(X_train, X_train, theta(1), theta(2)) + ...
+         noise^2 * eye(length(X_train));
+diff --git a/utils/posterior.m b/utils/posterior.m
+index 559f467..6211849 100644
+--- a/utils/posterior.m
++++ b/utils/posterior.m
+@@ -14,7 +14,7 @@ function [mu_s,cov_s] = posterior(X_s, gp)
+ %     Returns:
+ %         Posterior mean vector (n x d) and covariance matrix (n x n).
+ %%%
+-    sigma_f = gp.theta(1); sigma_y = gp.theta(2); l = gp.noise;
++    l = gp.theta(1); sigma_f = gp.theta(2); sigma_y = gp.noise;
+     X_train = gp.X_train_data; Y_train = gp.y_train_data;
+     K = kernel(X_train, X_train, l, sigma_f) + sigma_y^2 * eye(length(X_train));
+     K_s = kernel(X_train, X_s, l, sigma_f);
